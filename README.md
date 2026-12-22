@@ -292,13 +292,15 @@ formulas are those listed in PubChem; the molar masses use the program's atomic 
 | BCP (bathocuproine) | C20H16N2, 284.36 g/mol | C26H20N2, 360.46 g/mol | 21.1% too low |
 | ICBA (indene-C60 bisadduct) | C78H14, 950.97 g/mol | C78H16, 952.99 g/mol | 0.2% too low |
 
-**If you have ever pressed Save library.json, the update alone does not correct them.** Your
-saved file replaces the built-in list and keeps the old formulas. For each of the three
-materials, select the entry in the Library tab (MDACl2 is under *Precursors*, ICBA under *OPV
-materials*, BCP under *Transport layer*), type the new formula and press **Add / Update**. Then
-press **Save library.json** once. The same steps correct v1.1.1 or older.
-**Restore defaults** followed by **Save library.json** also works, but it deletes the materials
-you added.
+**A `library.json` saved by v1.1.1 or older still holds the wrong formulas.** Version 1.1.2
+corrects them when it loads the file and names them in the status bar at the bottom of the
+window. Press **Save library.json** to write the correction to the file. Only these three
+entries are changed, and only if they still have the old formula; your own materials and edits
+stay as they are.
+
+In v1.1.1 or older, correct them by hand: select the entry in the Library tab (MDACl2 is under
+*Precursors*, ICBA under *OPV materials*, BCP under *Transport layer*), type the new formula and
+press **Add / Update**. After the third, press **Save library.json**.
 
 ## Formula notation
 
@@ -400,9 +402,9 @@ calculated raise `CalcError`.
 python3 -m unittest discover -s tests
 ```
 
-Of the 22 tests, 17 cover the updater. The other five compare every built-in formula and molar
-mass with PubChem and check the mass of one MDACl2 additive. The rest of the calculations have
-no unit tests; the continuous-integration run on Windows, macOS and Linux computes one MAPbI3 recipe with
+Of the 26 tests, 17 cover the updater. The other nine compare every built-in formula and molar
+mass with PubChem, check the mass of one MDACl2 additive, and check that the wrong formulas in
+an old `library.json` are corrected. The rest of the calculations have no unit tests; the continuous-integration run on Windows, macOS and Linux computes one MAPbI3 recipe with
 `--selftest`. The worked example above was recalculated by hand from the atomic masses and
 agrees with the program in every row. The results have not been compared with weighed and
 analysed solutions.
@@ -424,8 +426,9 @@ analysed solutions.
   necessarily one that dissolves.
 - Densities are fixed library values without a temperature correction.
 - Library entries saved by an older version stay as they are after an update, because the
-  saved file replaces the built-in list. **Restore defaults** loads the built-in list again,
-  without the materials you added; press **Save library.json** to keep it.
+  saved file replaces the built-in list. The only exception is the
+  [three corrected formulas](#material-library-contents). **Restore defaults** loads the
+  built-in list again, without the materials you added; press **Save library.json** to keep it.
 
 ## Troubleshooting
 

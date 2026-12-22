@@ -228,7 +228,9 @@ final host concentration = m(host) / (V + sum of dopant volumes)
 | BCP (bathocuproine) | C20H16N2, 284.36 g/mol | C26H20N2, 360.46 g/mol | 21.1% 적게 나옴 |
 | ICBA (indene-C60 bisadduct) | C78H14, 950.97 g/mol | C78H16, 952.99 g/mol | 0.2% 적게 나옴 |
 
-**Save library.json을 한 번이라도 눌렀다면 업데이트만으로는 고쳐지지 않습니다.** 저장된 파일이 내장 목록을 대신하므로 옛 화학식이 그대로 남습니다. Library 탭에서 세 재료를 하나씩 골라(MDACl2는 *Precursors*, ICBA는 *OPV materials*, BCP는 *Transport layer*) 새 화학식을 넣고 **Add / Update**를 누르세요. 다 고친 뒤 **Save library.json**을 한 번 누르면 됩니다. v1.1.1 이하도 같은 방법으로 고칠 수 있습니다. **Restore defaults**를 누른 다음 **Save library.json**을 눌러도 되지만, 직접 추가한 재료가 지워집니다.
+**v1.1.1 이하에서 저장한 `library.json`에는 틀린 화학식이 그대로 들어 있습니다.** v1.1.2는 이 파일을 불러올 때 화학식을 고치고, 고친 재료를 창 아래 상태 표시줄에 알려 줍니다. **Save library.json**을 누르면 고친 내용이 파일에도 저장됩니다. 이 세 항목이 옛 화학식 그대로일 때만 바꾸며, 직접 추가하거나 수정한 재료는 건드리지 않습니다.
+
+v1.1.1 이하에서는 직접 고치세요. Library 탭에서 재료를 골라(MDACl2는 *Precursors*, ICBA는 *OPV materials*, BCP는 *Transport layer*) 새 화학식을 넣고 **Add / Update**를 누릅니다. 세 개를 다 고친 뒤 **Save library.json**을 누르세요.
 
 ## 화학식 표기
 
@@ -327,7 +329,7 @@ DMSO    220.00 mg  200.0 µL
 python3 -m unittest discover -s tests
 ```
 
-테스트 22개 가운데 17개는 업데이트 기능을 다룹니다. 나머지 5개는 내장 화학식과 분자량을 모두 PubChem과 대조하고, MDACl2 첨가제 한 가지의 질량을 확인합니다. 그 밖의 계산에는 단위 테스트가 없으며, 지속적 통합(CI)이 Windows, macOS, Linux에서 `--selftest`로 MAPbI3 조성 하나를 계산합니다. 위의 예는 원자량부터 손으로 다시 계산했고 모든 줄이 프로그램과 일치합니다. 실제로 달아서 만든 용액을 분석해 비교하지는 않았습니다.
+테스트 26개 가운데 17개는 업데이트 기능을 다룹니다. 나머지 9개는 내장 화학식과 분자량을 모두 PubChem과 대조하고, MDACl2 첨가제 한 가지의 질량과 옛 `library.json`의 틀린 화학식이 고쳐지는지를 확인합니다. 그 밖의 계산에는 단위 테스트가 없으며, 지속적 통합(CI)이 Windows, macOS, Linux에서 `--selftest`로 MAPbI3 조성 하나를 계산합니다. 위의 예는 원자량부터 손으로 다시 계산했고 모든 줄이 프로그램과 일치합니다. 실제로 달아서 만든 용액을 분석해 비교하지는 않았습니다.
 
 ## 가정과 한계
 
@@ -338,7 +340,7 @@ python3 -m unittest discover -s tests
 - 모든 재료를 순도 100%, 무수로 봅니다. 순도나 수분은 직접 보정하세요.
 - 용해도, 안정성, 안전성은 확인하지 않습니다. 계산된다고 해서 반드시 녹는 것은 아닙니다.
 - 밀도는 라이브러리의 고정값이며 온도 보정이 없습니다.
-- 이전 버전에서 저장한 라이브러리는 업데이트한 뒤에도 그대로입니다. 저장된 파일이 내장 목록을 대신하기 때문입니다. **Restore defaults**를 누르면 직접 추가한 재료가 빠진 내장 목록을 다시 불러옵니다. 계속 쓰려면 **Save library.json**을 누르세요.
+- 이전 버전에서 저장한 라이브러리는 업데이트한 뒤에도 그대로입니다. 저장된 파일이 내장 목록을 대신하기 때문입니다. [고친 화학식 세 개](#재료-라이브러리-내용)만 예외입니다. **Restore defaults**를 누르면 직접 추가한 재료가 빠진 내장 목록을 다시 불러옵니다. 계속 쓰려면 **Save library.json**을 누르세요.
 
 ## 문제 해결
 

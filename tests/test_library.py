@@ -6,15 +6,23 @@ formula gives a wrong mass to weigh. A new library entry needs a line in REFEREN
 
 from __future__ import annotations
 
+import json
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import chem  # noqa: E402
 from calc import perovskite_recipe  # noqa: E402
+
+try:
+    import solution_calculator
+except ImportError:  # this Python was built without tkinter
+    solution_calculator = None
 
 # name: (molecular formula in PubChem, molar mass in g/mol, PubChem CID), checked 2026-12-22.
 # The molar masses are worked out from the PubChem formula with standard atomic masses.
@@ -141,6 +149,55 @@ class LibraryTests(unittest.TestCase):
             additives=[("MDACl2", 5)], library=chem.build_index(ENTRIES))
         row = next(r for r in recipe.rows if r.item == "MDACl2")
         self.assertAlmostEqual(row.mass_mg, 5.949, places=3)
+
+
+class SavedLibraryTests(unittest.TestCase):
+    """A library.json saved by 1.1.1 or older holds the wrong built-in formulas."""
+
+    def test_wrong_formulas_are_corrected(self):
+        entries = [{"name": name, "formula": formula, "note": "mine"}
+                   for name, formula in chem.WRONG_FORMULAS.items()]
+        self.assertEqual(sorted(chem.correct_saved_formulas(entries)), ["BCP", "ICBA", "MDACl2"])
+        for entry in entries:
+            with self.subTest(entry["name"]):
+                self.assertAlmostEqual(chem.molar_mass(entry["formula"]),
+                                       REFERENCE[entry["name"]][1], delta=0.0051)
+                self.assertEqual(entry["note"], "mine")
+        self.assertEqual(chem.correct_saved_formulas(entries), [])
+
+    def test_other_entries_are_left_alone(self):
+        entries = [
+            {"name": "BCP", "formula": "C26H20N2"},        # already corrected by the user
+            {"name": "ICBA", "formula": None, "mw": 950},  # the user's own value
+            {"name": "MDACl2", "formula": "CH8N2Cl2·H2O"},
+            {"name": "My salt", "formula": "C2H10N2Cl2"},  # same formula, another material
+            {"formula": "C78H14"},
+        ]
+        before = [dict(entry) for entry in entries]
+        self.assertEqual(chem.correct_saved_formulas(entries), [])
+        self.assertEqual(entries, before)
+
+    def test_built_in_library_needs_no_correction(self):
+        self.assertEqual(chem.correct_saved_formulas([dict(entry) for entry in ENTRIES]), [])
+
+    @unittest.skipIf(solution_calculator is None, "needs tkinter")
+    def test_load_library_corrects_a_saved_file(self):
+        saved = solution_calculator.default_library()
+        for entries in saved.values():
+            for entry in entries:
+                entry["formula"] = chem.WRONG_FORMULAS.get(entry["name"], entry["formula"])
+        saved["precursors"].append({"name": "My salt", "formula": "CsF"})
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "library.json"
+            path.write_text(json.dumps(saved), encoding="utf-8")
+            text = path.read_text(encoding="utf-8")
+            with mock.patch.object(solution_calculator, "LIB_PATH", path):
+                library, corrected = solution_calculator.load_library()
+            self.assertEqual(path.read_text(encoding="utf-8"), text)  # the file is not touched
+        self.assertEqual(corrected, ["MDACl2", "ICBA", "BCP"])
+        expected = solution_calculator.default_library()
+        expected["precursors"].append({"name": "My salt", "formula": "CsF"})
+        self.assertEqual(library, expected)
 
 
 if __name__ == "__main__":

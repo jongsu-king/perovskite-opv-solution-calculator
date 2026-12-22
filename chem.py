@@ -252,6 +252,31 @@ TRANSPORT_MATERIALS: list[dict] = [
     {"name": "ZnO", "formula": "ZnO", "role": "ETL"},
 ]
 
+# Built-in formulas that were wrong up to 1.1.1. A library.json saved by one of those
+# versions still holds them, so they are corrected when the file is loaded.
+WRONG_FORMULAS: dict[str, str] = {
+    "MDACl2": "C2H10N2Cl2",
+    "ICBA": "C78H14",
+    "BCP": "C20H16N2",
+}
+
+
+def correct_saved_formulas(entries: list[dict]) -> list[str]:
+    """Replace the wrong built-in formulas of 1.1.1 and older in saved entries.
+
+    Only an entry with both the name and the exact wrong formula is changed, so
+    materials and formulas entered by the user stay as they are. Returns the names
+    of the corrected entries.
+    """
+    built_in = build_index([*PRECURSORS, *OPV_MATERIALS, *TRANSPORT_MATERIALS])
+    corrected = []
+    for entry in entries:
+        name = entry.get("name")
+        if name in WRONG_FORMULAS and entry.get("formula") == WRONG_FORMULAS[name]:
+            entry["formula"] = built_in[name]["formula"]
+            corrected.append(name)
+    return corrected
+
 
 def safe_mw(formula: str | None) -> float | None:
     """Molar mass that returns None instead of raising."""

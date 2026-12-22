@@ -140,17 +140,21 @@ def default_library() -> dict:
     }
 
 
-def load_library() -> dict:
+def load_library() -> tuple[dict, list[str]]:
+    """The saved library, or the built-in one, and the names of the saved entries
+    whose formula was corrected. The file itself changes only when the user saves."""
     lib = default_library()
+    corrected: list[str] = []
     if LIB_PATH.exists():
         try:
             saved = json.loads(LIB_PATH.read_text(encoding="utf-8"))
             for key in lib:
                 if isinstance(saved.get(key), list):
                     lib[key] = saved[key]
+                    corrected += chem.correct_saved_formulas(lib[key])
         except (json.JSONDecodeError, OSError) as exc:
             messagebox.showwarning("Library", f"Could not read library.json:\n{exc}")
-    return lib
+    return lib, corrected
 
 
 class ScrollFrame(ttk.Frame):
@@ -1163,7 +1167,7 @@ class App(tk.Tk):
         self.geometry("1420x850")
         self.minsize(1120, 700)
 
-        self.library = load_library()
+        self.library, corrected = load_library()
         self.index: dict[str, dict] = {}
         self._reindex()
 
@@ -1205,6 +1209,11 @@ class App(tk.Tk):
             self, style="Hint.TLabel", padding=(12, 0, 12, 8),
             text="Fill in the inputs and press [Calculate]. "
                  "Solvent volumes ignore the volume of the solutes.")
+        if corrected:
+            self.status.configure(
+                text=f"Formulas corrected in your saved library: {', '.join(corrected)}. "
+                     "Repeat earlier mol% or molar calculations with them. "
+                     "'Save library.json' keeps the correction.")
         self.status.pack(fill="x")
         self._build_menu()
 
