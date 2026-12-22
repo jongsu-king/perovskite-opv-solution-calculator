@@ -17,7 +17,7 @@ volumes you pipette. The interface is in English.
 Pure Python standard library (tkinter). Ready-to-run programs for Windows, macOS
 and Linux are on the [Releases page](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/latest), and installed copies update themselves.
 
-Authors: Hyunsung Ji, Jongsu Lim, Kyungsik Kim, Jaeho Shin, Seung-Eon Lee, Jinho Lee · v1.1.1
+Authors: Hyunsung Ji, Jongsu Lim, Kyungsik Kim, Jaeho Shin, Seung-Eon Lee, Jinho Lee · v1.1.2
 
 ![Perovskite tab with the composition on the left and the weighing table for six salts and two solvents on the right](docs/perovskite.png)
 
@@ -46,16 +46,16 @@ since.*
 
 ## Download
 
-These files belong to the [latest release](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/latest), v1.1.1. Python is not needed.
+These files belong to the [latest release](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/latest), v1.1.2. Python is not needed.
 
 | System | File | Size | What to do |
 | --- | --- | ---: | --- |
-| Windows 10/11 (64-bit) | [`Solution-Calculator-1.1.1-windows-x64-setup.exe`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/Solution-Calculator-1.1.1-windows-x64-setup.exe) | 10.1 MB | Run it. No administrator rights needed. |
-| Windows, no installation | [`Solution-Calculator-1.1.1-windows-x64-portable.zip`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/Solution-Calculator-1.1.1-windows-x64-portable.zip) | 11.9 MB | Unzip and run `SolutionCalculator.exe`. |
-| macOS 11+, Apple silicon | [`Solution-Calculator-1.1.1-macos-arm64.dmg`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/Solution-Calculator-1.1.1-macos-arm64.dmg) | 12.6 MB | Open it and drag the app to Applications. |
-| macOS 11+, Intel | [`Solution-Calculator-1.1.1-macos-x86_64.dmg`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/Solution-Calculator-1.1.1-macos-x86_64.dmg) | 13.3 MB | Open it and drag the app to Applications. |
-| Ubuntu 22.04+ / Debian 12+ | [`solution-calculator_1.1.1_amd64.deb`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/solution-calculator_1.1.1_amd64.deb) | 18.9 MB | `sudo apt install ./solution-calculator_1.1.1_amd64.deb` |
-| Other Linux (x86-64, glibc 2.35+) | [`Solution-Calculator-1.1.1-linux-x86_64.tar.gz`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/Solution-Calculator-1.1.1-linux-x86_64.tar.gz) | 24.2 MB | Unpack and run `install.sh`. |
+| Windows 10/11 (64-bit) | [`Solution-Calculator-1.1.2-windows-x64-setup.exe`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/Solution-Calculator-1.1.2-windows-x64-setup.exe) | 10.1 MB | Run it. No administrator rights needed. |
+| Windows, no installation | [`Solution-Calculator-1.1.2-windows-x64-portable.zip`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/Solution-Calculator-1.1.2-windows-x64-portable.zip) | 11.9 MB | Unzip and run `SolutionCalculator.exe`. |
+| macOS 11+, Apple silicon | [`Solution-Calculator-1.1.2-macos-arm64.dmg`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/Solution-Calculator-1.1.2-macos-arm64.dmg) | 12.6 MB | Open it and drag the app to Applications. |
+| macOS 11+, Intel | [`Solution-Calculator-1.1.2-macos-x86_64.dmg`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/Solution-Calculator-1.1.2-macos-x86_64.dmg) | 13.3 MB | Open it and drag the app to Applications. |
+| Ubuntu 22.04+ / Debian 12+ | [`solution-calculator_1.1.2_amd64.deb`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/solution-calculator_1.1.2_amd64.deb) | 18.9 MB | `sudo apt install ./solution-calculator_1.1.2_amd64.deb` |
+| Other Linux (x86-64, glibc 2.35+) | [`Solution-Calculator-1.1.2-linux-x86_64.tar.gz`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/Solution-Calculator-1.1.2-linux-x86_64.tar.gz) | 24.2 MB | Unpack and run `install.sh`. |
 
 **Unsigned builds.** The programs are not code-signed, so the first start asks once.
 On Windows, click **More info** and then **Run anyway**. On macOS, open **System Settings →
@@ -70,7 +70,7 @@ release, verifies it against the release's `SHA256SUMS.txt` and installs it when
 close the program. Help → Automatic updates switches this to *only tell me* or *off*.
 Details: [docs/INSTALL.md#automatic-updates](docs/INSTALL.md#automatic-updates).
 
-**If you installed 1.1.0 on a Mac or Linux, install 1.1.1 once by hand.** Version 1.1.0
+**If you installed 1.1.0 on a Mac or Linux, install the latest version once by hand.** Version 1.1.0
 could not verify GitHub's certificate there, so it never finds an update. Windows copies
 of 1.1.0 update normally.
 
@@ -93,7 +93,7 @@ includes tkinter. Homebrew needs `brew install python-tk`, and Debian/Ubuntu nee
 ```console
 $ python3 solution_calculator.py --selftest
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "frozen": false,
   "perovskite_rows": 4,
   "ok": true
@@ -453,7 +453,7 @@ If it helps your research, a citation is appreciated:
 ```
 H. Ji, J. Lim, K. Kim, J. Shin, S. Lee, J. Lee,
 Solution Preparation Calculator for Perovskite and Organic Solar Cells,
-v1.1.1 (2026). Zenodo. https://doi.org/10.5281/zenodo.24083399
+v1.1.2 (2026). Zenodo. https://doi.org/10.5281/zenodo.23682461
 ```
 
 The DOI [10.5281/zenodo.23682461](https://doi.org/10.5281/zenodo.23682461) always leads to

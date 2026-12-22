@@ -13,7 +13,7 @@
 
 Python 표준 라이브러리(tkinter)만 씁니다. Windows, macOS, Linux에서 바로 실행되는 프로그램이 [릴리스 페이지](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/latest)에 있고, 설치한 프로그램은 스스로 업데이트됩니다.
 
-저자: Hyunsung Ji, Jongsu Lim, Kyungsik Kim, Jaeho Shin, Seung-Eon Lee, Jinho Lee · v1.1.1
+저자: Hyunsung Ji, Jongsu Lim, Kyungsik Kim, Jaeho Shin, Seung-Eon Lee, Jinho Lee · v1.1.2
 
 ![왼쪽에 조성, 오른쪽에 염 여섯 가지와 용매 두 가지의 칭량표가 있는 페로브스카이트 탭](docs/perovskite.png)
 
@@ -39,16 +39,16 @@ Python 표준 라이브러리(tkinter)만 씁니다. Windows, macOS, Linux에서
 
 ## 내려받기
 
-[최신 릴리스](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/latest) v1.1.1의 파일입니다. Python은 필요 없습니다.
+[최신 릴리스](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/latest) v1.1.2의 파일입니다. Python은 필요 없습니다.
 
 | 시스템 | 파일 | 크기 | 방법 |
 | --- | --- | ---: | --- |
-| Windows 10/11 (64비트) | [`Solution-Calculator-1.1.1-windows-x64-setup.exe`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/Solution-Calculator-1.1.1-windows-x64-setup.exe) | 10.1 MB | 실행합니다. 관리자 권한은 필요 없습니다. |
-| Windows, 설치 없이 | [`Solution-Calculator-1.1.1-windows-x64-portable.zip`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/Solution-Calculator-1.1.1-windows-x64-portable.zip) | 11.9 MB | 풀고 `SolutionCalculator.exe`를 실행합니다. |
-| macOS 11 이상, Apple 실리콘 | [`Solution-Calculator-1.1.1-macos-arm64.dmg`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/Solution-Calculator-1.1.1-macos-arm64.dmg) | 12.6 MB | 열어서 앱을 응용 프로그램 폴더로 끌어 놓습니다. |
-| macOS 11 이상, Intel | [`Solution-Calculator-1.1.1-macos-x86_64.dmg`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/Solution-Calculator-1.1.1-macos-x86_64.dmg) | 13.3 MB | 열어서 앱을 응용 프로그램 폴더로 끌어 놓습니다. |
-| Ubuntu 22.04 이상 / Debian 12 이상 | [`solution-calculator_1.1.1_amd64.deb`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/solution-calculator_1.1.1_amd64.deb) | 18.9 MB | `sudo apt install ./solution-calculator_1.1.1_amd64.deb` |
-| 그 밖의 Linux (x86-64, glibc 2.35 이상) | [`Solution-Calculator-1.1.1-linux-x86_64.tar.gz`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.1/Solution-Calculator-1.1.1-linux-x86_64.tar.gz) | 24.2 MB | 풀고 `install.sh`를 실행합니다. |
+| Windows 10/11 (64비트) | [`Solution-Calculator-1.1.2-windows-x64-setup.exe`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/Solution-Calculator-1.1.2-windows-x64-setup.exe) | 10.1 MB | 실행합니다. 관리자 권한은 필요 없습니다. |
+| Windows, 설치 없이 | [`Solution-Calculator-1.1.2-windows-x64-portable.zip`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/Solution-Calculator-1.1.2-windows-x64-portable.zip) | 11.9 MB | 풀고 `SolutionCalculator.exe`를 실행합니다. |
+| macOS 11 이상, Apple 실리콘 | [`Solution-Calculator-1.1.2-macos-arm64.dmg`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/Solution-Calculator-1.1.2-macos-arm64.dmg) | 12.6 MB | 열어서 앱을 응용 프로그램 폴더로 끌어 놓습니다. |
+| macOS 11 이상, Intel | [`Solution-Calculator-1.1.2-macos-x86_64.dmg`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/Solution-Calculator-1.1.2-macos-x86_64.dmg) | 13.3 MB | 열어서 앱을 응용 프로그램 폴더로 끌어 놓습니다. |
+| Ubuntu 22.04 이상 / Debian 12 이상 | [`solution-calculator_1.1.2_amd64.deb`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/solution-calculator_1.1.2_amd64.deb) | 18.9 MB | `sudo apt install ./solution-calculator_1.1.2_amd64.deb` |
+| 그 밖의 Linux (x86-64, glibc 2.35 이상) | [`Solution-Calculator-1.1.2-linux-x86_64.tar.gz`](https://github.com/jongsu-king/perovskite-opv-solution-calculator/releases/download/v1.1.2/Solution-Calculator-1.1.2-linux-x86_64.tar.gz) | 24.2 MB | 풀고 `install.sh`를 실행합니다. |
 
 **서명되지 않은 빌드.** 코드 서명이 없어서 처음 실행할 때 한 번 확인을 거칩니다. Windows에서는 **추가 정보**를 누르고 **실행**을 누르세요. macOS에서는 **시스템 설정 → 개인정보 보호 및 보안**을 열고 **그래도 열기**를 누르세요. 모든 파일의 체크섬은 릴리스의 `SHA256SUMS.txt`에 있습니다.
 
@@ -56,7 +56,7 @@ Python 표준 라이브러리(tkinter)만 씁니다. Windows, macOS, Linux에서
 
 **자동 업데이트.** 설치한 프로그램은 하루에 한 번 GitHub를 확인하고, 새 릴리스를 받아 `SHA256SUMS.txt`와 대조한 뒤 프로그램을 닫을 때 설치합니다. Help → Automatic updates에서 *only tell me*(알리기만)나 *off*(끄기)로 바꿀 수 있습니다. 자세한 내용은 [docs/INSTALL.md#automatic-updates](docs/INSTALL.md#automatic-updates)에 있습니다.
 
-**Mac이나 Linux에 1.1.0을 설치했다면 1.1.1을 한 번 직접 설치하세요.** 1.1.0은 이 시스템에서 GitHub 인증서를 확인하지 못해 업데이트를 찾지 못합니다. Windows의 1.1.0은 정상적으로 업데이트됩니다.
+**Mac이나 Linux에 1.1.0을 설치했다면 최신 버전을 한 번 직접 설치하세요.** 1.1.0은 이 시스템에서 GitHub 인증서를 확인하지 못해 업데이트를 찾지 못합니다. Windows의 1.1.0은 정상적으로 업데이트됩니다.
 
 ## 소스에서 실행
 
@@ -73,7 +73,7 @@ macOS에서는 Finder에서 `run.command`를 두 번 클릭해도 됩니다. tki
 ```console
 $ python3 solution_calculator.py --selftest
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "frozen": false,
   "perovskite_rows": 4,
   "ok": true
@@ -360,7 +360,7 @@ MIT — Copyright (c) 2026 Jongsu Lim. [LICENSE](LICENSE)를 보세요.
 ```
 H. Ji, J. Lim, K. Kim, J. Shin, S. Lee, J. Lee,
 Solution Preparation Calculator for Perovskite and Organic Solar Cells,
-v1.1.1 (2026). Zenodo. https://doi.org/10.5281/zenodo.24083399
+v1.1.2 (2026). Zenodo. https://doi.org/10.5281/zenodo.23682461
 ```
 
 DOI [10.5281/zenodo.23682461](https://doi.org/10.5281/zenodo.23682461)은 항상 보관된 최신 릴리스로 연결됩니다. 전체 메타데이터는 [CITATION.cff](CITATION.cff)에 있습니다.
