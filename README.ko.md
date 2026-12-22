@@ -360,7 +360,7 @@ MIT — Copyright (c) 2026 Jongsu Lim. [LICENSE](LICENSE)를 보세요.
 ```
 H. Ji, J. Lim, K. Kim, J. Shin, S. Lee, J. Lee,
 Solution Preparation Calculator for Perovskite and Organic Solar Cells,
-v1.1.2 (2026). Zenodo. https://doi.org/10.5281/zenodo.23682461
+v1.1.2 (2026). Zenodo. https://doi.org/10.5281/zenodo.25517161
 ```
 
 DOI [10.5281/zenodo.23682461](https://doi.org/10.5281/zenodo.23682461)은 항상 보관된 최신 릴리스로 연결됩니다. 전체 메타데이터는 [CITATION.cff](CITATION.cff)에 있습니다.

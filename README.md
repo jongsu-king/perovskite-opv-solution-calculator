@@ -453,7 +453,7 @@ If it helps your research, a citation is appreciated:
 ```
 H. Ji, J. Lim, K. Kim, J. Shin, S. Lee, J. Lee,
 Solution Preparation Calculator for Perovskite and Organic Solar Cells,
-v1.1.2 (2026). Zenodo. https://doi.org/10.5281/zenodo.23682461
+v1.1.2 (2026). Zenodo. https://doi.org/10.5281/zenodo.25517161
 ```
 
 The DOI [10.5281/zenodo.23682461](https://doi.org/10.5281/zenodo.23682461) always leads to
