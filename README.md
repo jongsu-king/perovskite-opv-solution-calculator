@@ -282,16 +282,23 @@ For Li-TFSI in the standard recipe: 17.5 µL × 520 mg/mL = 9.10 mg = 0.0317 mmo
 | OPV materials (16) | donors P3HT, PM6, PM7, PTB7-Th, PBDB-T, D18, PTQ10; acceptors PC61BM, PC71BM, ICBA, Y6, L8-BO, BTP-eC9, ITIC, IT-4F; PDINN | formula for P3HT (repeat unit) and the fullerenes only |
 | Transport layer (15) | spiro-OMeTAD, PTAA, P3HT, PEDOT:PSS, CuSCN, NiO; dopants Li-TFSI, tBP, FK209, FK102; BCP, C60, SnO2, TiO2, ZnO | formula where defined; stock concentration or density of the dopants |
 
-**Three built-in formulas are wrong in v1.1.1.** Correct them in the Library tab (select the
-entry, type the formula, press **Add / Update**, then **Save library.json**) before you use
-these materials in mol% or molar calculations. The formulas on the right are those listed in
-PubChem; the molar masses use the program's atomic masses.
+**Three built-in formulas were wrong up to v1.1.1. Version 1.1.2 corrects them.** Repeat any
+mol% or molar calculation that you made with these materials in an older version. The new
+formulas are those listed in PubChem; the molar masses use the program's atomic masses.
 
-| Material | Built in | Correct |
-| --- | --- | --- |
-| MDACl2 (methylenediammonium dichloride) | C2H10N2Cl2, 133.02 g/mol | CH8N2Cl2, 118.99 g/mol |
-| BCP (bathocuproine) | C20H16N2, 284.36 g/mol | C26H20N2, 360.46 g/mol |
-| ICBA (indene-C60 bisadduct) | C78H14, 950.97 g/mol | C78H16, 952.99 g/mol |
+| Material | Up to v1.1.1 (wrong) | From v1.1.2 | Mass calculated from a molar amount was |
+| --- | --- | --- | --- |
+| MDACl2 (methylenediammonium dichloride) | C2H10N2Cl2, 133.02 g/mol | CH8N2Cl2, 118.99 g/mol | 11.8% too high |
+| BCP (bathocuproine) | C20H16N2, 284.36 g/mol | C26H20N2, 360.46 g/mol | 21.1% too low |
+| ICBA (indene-C60 bisadduct) | C78H14, 950.97 g/mol | C78H16, 952.99 g/mol | 0.2% too low |
+
+**If you have ever pressed Save library.json, the update alone does not correct them.** Your
+saved file replaces the built-in list and keeps the old formulas. For each of the three
+materials, select the entry in the Library tab (MDACl2 is under *Precursors*, ICBA under *OPV
+materials*, BCP under *Transport layer*), type the new formula and press **Add / Update**. Then
+press **Save library.json** once. The same steps correct v1.1.1 or older.
+**Restore defaults** followed by **Save library.json** also works, but it deletes the materials
+you added.
 
 ## Formula notation
 
@@ -383,7 +390,7 @@ calculated raise `CalcError`.
 | `chem.py` | Formula parser, molar masses, built-in material library |
 | `selfupdate.py` | Automatic updates from GitHub Releases (installed copies) |
 | `packaging/` | PyInstaller spec, Windows installer, macOS disk image and Linux package scripts |
-| `tests/` | Unit and end-to-end tests of the updater |
+| `tests/` | Tests of the built-in material library and of the updater |
 | `docs/` | Installation guide, release notes, screenshots |
 | `library.json` | Your own materials (created when you save from the Library tab; an installed copy keeps it in your settings folder) |
 
@@ -393,8 +400,9 @@ calculated raise `CalcError`.
 python3 -m unittest discover -s tests
 ```
 
-The 17 tests cover the updater. The calculations have no unit tests of their own; the
-continuous-integration run on Windows, macOS and Linux computes one MAPbI3 recipe with
+Of the 22 tests, 17 cover the updater. The other five compare every built-in formula and molar
+mass with PubChem and check the mass of one MDACl2 additive. The rest of the calculations have
+no unit tests; the continuous-integration run on Windows, macOS and Linux computes one MAPbI3 recipe with
 `--selftest`. The worked example above was recalculated by hand from the atomic masses and
 agrees with the program in every row. The results have not been compared with weighed and
 analysed solutions.
@@ -416,7 +424,8 @@ analysed solutions.
   necessarily one that dissolves.
 - Densities are fixed library values without a temperature correction.
 - Library entries saved by an older version stay as they are after an update, because the
-  saved file replaces the built-in list. **Restore defaults** loads the built-in list again.
+  saved file replaces the built-in list. **Restore defaults** loads the built-in list again,
+  without the materials you added; press **Save library.json** to keep it.
 
 ## Troubleshooting
 

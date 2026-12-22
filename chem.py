@@ -180,7 +180,7 @@ PRECURSORS: list[dict] = [
     {"name": "NH4SCN",     "formula": "NH4SCN",     "category": "additive"},
     {"name": "PbAc2·3H2O", "formula": "Pb(OAc)2·3H2O", "category": "additive"},
     {"name": "CsAc",       "formula": "CsOAc",      "category": "additive"},
-    {"name": "MDACl2",     "formula": "C2H10N2Cl2", "category": "additive"},
+    {"name": "MDACl2",     "formula": "CH8N2Cl2",   "category": "additive"},
 ]
 
 SOLVENTS: list[dict] = [
@@ -216,7 +216,7 @@ OPV_MATERIALS: list[dict] = [
     {"name": "PTQ10",    "role": "donor",    "formula": None},
     {"name": "PC61BM",   "role": "acceptor", "formula": "C72H14O2"},
     {"name": "PC71BM",   "role": "acceptor", "formula": "C82H14O2"},
-    {"name": "ICBA",     "role": "acceptor", "formula": "C78H14"},
+    {"name": "ICBA",     "role": "acceptor", "formula": "C78H16"},
     {"name": "Y6",       "role": "acceptor", "formula": None},
     {"name": "L8-BO",    "role": "acceptor", "formula": None},
     {"name": "BTP-eC9",  "role": "acceptor", "formula": None},
@@ -244,7 +244,7 @@ TRANSPORT_MATERIALS: list[dict] = [
      "note": "FK209 Co(III) TFSI salt"},
     {"name": "FK102", "formula": None, "role": "dopant",
      "stock_mgml": 300.0, "stock_solvent": "ACN"},
-    {"name": "BCP", "formula": "C20H16N2", "role": "ETL"},
+    {"name": "BCP", "formula": "C26H20N2", "role": "ETL"},
     {"name": "C60", "formula": "C60", "role": "ETL"},
     {"name": "SnO2 colloid", "formula": None, "role": "ETL",
      "note": "15 wt% aqueous colloidal dispersion"},

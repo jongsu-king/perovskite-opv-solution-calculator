@@ -220,13 +220,15 @@ final host concentration = m(host) / (V + sum of dopant volumes)
 | 유기 태양전지 재료 (16) | 도너 P3HT, PM6, PM7, PTB7-Th, PBDB-T, D18, PTQ10. 억셉터 PC61BM, PC71BM, ICBA, Y6, L8-BO, BTP-eC9, ITIC, IT-4F. 그 밖에 PDINN | P3HT(반복 단위)와 풀러렌만 화학식 있음 |
 | 수송층 (15) | spiro-OMeTAD, PTAA, P3HT, PEDOT:PSS, CuSCN, NiO. 도펀트 Li-TFSI, tBP, FK209, FK102. BCP, C60, SnO2, TiO2, ZnO | 정해진 것은 화학식. 도펀트는 스톡 농도나 밀도 |
 
-**v1.1.1에 내장된 화학식 세 개가 틀렸습니다.** 이 재료를 mol%나 몰농도 계산에 쓰기 전에 Library 탭에서 고치세요. 항목을 고르고 화학식을 넣은 뒤 **Add / Update**와 **Save library.json**을 차례로 누르면 됩니다. 오른쪽 화학식은 PubChem에 실린 것이고, 분자량은 프로그램의 원자량으로 계산했습니다.
+**v1.1.1까지 내장 화학식 세 개가 틀렸고, v1.1.2에서 고쳤습니다.** 이전 버전에서 이 재료로 한 mol%나 몰농도 계산은 다시 하세요. 새 화학식은 PubChem에 실린 것이고, 분자량은 프로그램의 원자량으로 계산했습니다.
 
-| 재료 | 내장된 값 | 올바른 값 |
-| --- | --- | --- |
-| MDACl2 (methylenediammonium dichloride) | C2H10N2Cl2, 133.02 g/mol | CH8N2Cl2, 118.99 g/mol |
-| BCP (bathocuproine) | C20H16N2, 284.36 g/mol | C26H20N2, 360.46 g/mol |
-| ICBA (indene-C60 bisadduct) | C78H14, 950.97 g/mol | C78H16, 952.99 g/mol |
+| 재료 | v1.1.1까지 (틀림) | v1.1.2부터 | 몰 단위로 계산한 질량의 오차 |
+| --- | --- | --- | --- |
+| MDACl2 (methylenediammonium dichloride) | C2H10N2Cl2, 133.02 g/mol | CH8N2Cl2, 118.99 g/mol | 11.8% 많게 나옴 |
+| BCP (bathocuproine) | C20H16N2, 284.36 g/mol | C26H20N2, 360.46 g/mol | 21.1% 적게 나옴 |
+| ICBA (indene-C60 bisadduct) | C78H14, 950.97 g/mol | C78H16, 952.99 g/mol | 0.2% 적게 나옴 |
+
+**Save library.json을 한 번이라도 눌렀다면 업데이트만으로는 고쳐지지 않습니다.** 저장된 파일이 내장 목록을 대신하므로 옛 화학식이 그대로 남습니다. Library 탭에서 세 재료를 하나씩 골라(MDACl2는 *Precursors*, ICBA는 *OPV materials*, BCP는 *Transport layer*) 새 화학식을 넣고 **Add / Update**를 누르세요. 다 고친 뒤 **Save library.json**을 한 번 누르면 됩니다. v1.1.1 이하도 같은 방법으로 고칠 수 있습니다. **Restore defaults**를 누른 다음 **Save library.json**을 눌러도 되지만, 직접 추가한 재료가 지워집니다.
 
 ## 화학식 표기
 
@@ -315,7 +317,7 @@ DMSO    220.00 mg  200.0 µL
 | `chem.py` | 화학식 해석, 분자량, 내장 재료 라이브러리 |
 | `selfupdate.py` | GitHub 릴리스를 이용한 자동 업데이트(설치한 프로그램) |
 | `packaging/` | PyInstaller 설정, Windows 설치 파일, macOS 디스크 이미지와 Linux 패키지 스크립트 |
-| `tests/` | 업데이트 기능의 단위 테스트와 전체 과정 테스트 |
+| `tests/` | 내장 재료 라이브러리와 업데이트 기능의 테스트 |
 | `docs/` | 설치 안내, 릴리스 노트, 화면 그림 |
 | `library.json` | 직접 추가한 재료(Library 탭에서 저장하면 생김. 설치한 프로그램은 설정 폴더에 보관) |
 
@@ -325,7 +327,7 @@ DMSO    220.00 mg  200.0 µL
 python3 -m unittest discover -s tests
 ```
 
-테스트 17개는 업데이트 기능을 다룹니다. 계산 자체의 단위 테스트는 없으며, 지속적 통합(CI)이 Windows, macOS, Linux에서 `--selftest`로 MAPbI3 조성 하나를 계산합니다. 위의 예는 원자량부터 손으로 다시 계산했고 모든 줄이 프로그램과 일치합니다. 실제로 달아서 만든 용액을 분석해 비교하지는 않았습니다.
+테스트 22개 가운데 17개는 업데이트 기능을 다룹니다. 나머지 5개는 내장 화학식과 분자량을 모두 PubChem과 대조하고, MDACl2 첨가제 한 가지의 질량을 확인합니다. 그 밖의 계산에는 단위 테스트가 없으며, 지속적 통합(CI)이 Windows, macOS, Linux에서 `--selftest`로 MAPbI3 조성 하나를 계산합니다. 위의 예는 원자량부터 손으로 다시 계산했고 모든 줄이 프로그램과 일치합니다. 실제로 달아서 만든 용액을 분석해 비교하지는 않았습니다.
 
 ## 가정과 한계
 
@@ -336,7 +338,7 @@ python3 -m unittest discover -s tests
 - 모든 재료를 순도 100%, 무수로 봅니다. 순도나 수분은 직접 보정하세요.
 - 용해도, 안정성, 안전성은 확인하지 않습니다. 계산된다고 해서 반드시 녹는 것은 아닙니다.
 - 밀도는 라이브러리의 고정값이며 온도 보정이 없습니다.
-- 이전 버전에서 저장한 라이브러리는 업데이트한 뒤에도 그대로입니다. 저장된 파일이 내장 목록을 대신하기 때문입니다. **Restore defaults**를 누르면 내장 목록을 다시 불러옵니다.
+- 이전 버전에서 저장한 라이브러리는 업데이트한 뒤에도 그대로입니다. 저장된 파일이 내장 목록을 대신하기 때문입니다. **Restore defaults**를 누르면 직접 추가한 재료가 빠진 내장 목록을 다시 불러옵니다. 계속 쓰려면 **Save library.json**을 누르세요.
 
 ## 문제 해결
 
